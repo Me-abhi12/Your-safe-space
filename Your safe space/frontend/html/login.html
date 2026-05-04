@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+
+<div class="auth-container">
+  <h2>Login</h2>
+
+  <h1>🌿 It's Okay Not To Be Okay</h1>
+  <p class="tagline">You are safe here. Let's begin.</p>
+
+  <div class="auth-box">
+
+    <input type="email" id="email" placeholder="Enter your email">
+    <input type="password" id="password" placeholder="Enter your password">
+
+    <button onclick="loginUser()">Login</button>
+
+    <p class="switch-text">New here?</p>
+
+    <button class="secondary-btn" onclick="goToSignup()">Create Account</button>
+
+  </div>
+</div>
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+<script>
+  const firebaseConfig = {
+  apiKey: "AIzaSyDWWQNglatsZHzH8RJP6guYdZWd_Ymv6SA",
+  authDomain: "your-safe-space-1092d.firebaseapp.com",
+  projectId: "your-safe-space-1092d",
+  storageBucket: "your-safe-space-1092d.firebasestorage.app",
+  messagingSenderId: "353703284571",
+  appId: "1:353703284571:web:359c0f9a23353b664a947e",
+  measurementId: "G-41EYGPSLDZ"
+};
+firebase.initializeApp(firebaseConfig);
+</script>
+
+<script src="../js/login.js"></script>
+
+</body>
+</html>
+  
+
+  

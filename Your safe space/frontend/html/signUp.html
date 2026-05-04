@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/style.css">
+  <title>Sign Up </title>
+</head>
+<body>
+  
+<div class="auth-container">
+  <h1>Welcome to Dashboard 🎉</h1><br>
+   <h2>Sign Up</h2>
+  <h1>🌿 Join Your Safe Space</h1>
+  <p class="tagline">Start your journey of healing</p>
+
+  <div class="auth-box">
+
+    <input type="email" id="email" placeholder="Enter your email">
+    <input type="password" id="password" placeholder="Create password">
+
+    <button onclick="signupUser()">Sign Up</button>
+
+    <p class="switch-text">Already have an account?</p>
+
+    <button class="secondary-btn" onclick="goToLogin()">Login</button>
+
+  </div>
+
+</div>
+
+
+  <script type="module" src="../js/firebase.js"></script>
+  <script type="module" src="../js/signup.js"></script>
+</body>
+</html>

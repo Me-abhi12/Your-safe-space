@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+    import { firebaseConfig } from "./firebase-config.js";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    onAuthStateChanged(auth, (user) => {
+      if (!user) window.location.href = "login.html";
+    });
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guided Meditation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f2f6f9;
+      color: #333;
+      transition: background-color 0.5s, color 0.5s;
+    }
+
+    header {
+      background-color: #fff;
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+    }
+
+    .initial-circle {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #007bff;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 10px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .meditation-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .meditation-item {
+      flex: 0 1 280px;
+      background: #f9fbfc;
+      border-radius: 15px;
+      border: 1px solid #ddd;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .meditation-item:hover {
+      transform: translateY(-5px);
+      background-color: #eaf6ff;
+    }
+
+    .meditation-item h3 {
+      margin-bottom: 10px;
+    }
+
+    .meditation-item p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+      border-radius: 10px;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .back-home {
+      margin-top: 40px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background-color: #28a745;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    /* Dark Mode */
+    .dark-mode {
+      background-color: #1f1f1f;
+      color: #e4e4e4;
+    }
+
+    .dark-mode header {
+      background-color: #2b2b2b;
+    }
+
+    .dark-mode .container {
+      background-color: #2f2f2f;
+    }
+
+    .dark-mode .meditation-item {
+      background-color: #3b3b3b;
+      border-color: #444;
+    }
+
+    .dark-mode .meditation-item:hover {
+      background-color: #4b4b4b;
+    }
+
+    .dark-mode .back-home {
+      background-color: #1aa745;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Your Safe Space</div>
+    <div class="profile">
+      <span id="usernameDisplay"></span>
+      <div class="initial-circle" id="userInitial">?</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>🎧 Guided Meditation Sessions</h2>
+
+   <div class="meditation-grid">
+
+  <div class="meditation-item">
+    <h3>💧 Light Rain</h3>
+    <p>Feel the droplets soothe your mind.</p>
+    <audio controls>
+      <source src="../music/rain.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="meditation-item">
+    <h3>🌧 Rain</h3>
+    <p>Immerse in the calming sound of rain.</p>
+    <audio controls>
+      <source src="../music/2.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="meditation-item">
+    <h3>🌲 Forest Melody</h3>
+    <p>Tranquility of the forest to your ears.</p>
+    <audio controls>
+      <source src="../music/3.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="meditation-item">
+    <h3>💦 Rain Water Relaxation</h3>
+    <p>Relaxing rainwater to unwind your stress.</p>
+    <audio controls>
+      <source src="../music/4.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+</div>
+
+    </div>
+
+    <a class="back-home" href="dashboard.html">🏠 Return Home</a>
+  </div>
+
+  <button class="theme-toggle" onclick="toggleTheme()">🌓 Toggle Theme</button>
+<button onclick="toggleMusic()">🔊 Toggle Sound</button>
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+    }
+
+    // Optional: Display first letter of user
+    const user = "Abha";
+    document.getElementById("usernameDisplay").innerText = user;
+    document.getElementById("userInitial").innerText = user[0].toUpperCase();
+  </script>
+
+</body>
+</html>

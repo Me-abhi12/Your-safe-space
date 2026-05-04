@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Safe Space</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #e0f7fa, #fce4ec);
+      background-image: url('https://www.transparenttextures.com/patterns/pw-maze-white.png');
+      background-repeat: repeat;
+   
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color:  #6A5ACD;;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #009688;
+    }
+
+    /* FLOWING BACKGROUND ROWS */
+    .flow-bg {
+      position: absolute;
+      top: 6rem;
+      width: 100%;
+      height: 500px;
+      z-index: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+    }
+
+    .flow-row {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      opacity: 0.25;
+    }
+
+    .flow-row img {
+      height: 90px;
+      transition: transform 0.3s ease;
+    }
+
+    .flow-row img:hover {
+      transform: scale(1.1);
+      opacity: 0.4;
+    }
+
+    .swing-row {
+      animation-duration: 20s;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+
+    .left-right {
+      animation-name: swingLeftRight;
+    }
+
+    .right-left {
+      animation-name: swingRightLeft;
+    }
+
+    @keyframes swingLeftRight {
+      0% { transform: translateX(-40%); }
+      100% { transform: translateX(40%); }
+    }
+
+    @keyframes swingRightLeft {
+      0% { transform: translateX(40%); }
+      100% { transform: translateX(-40%); }
+    }
+
+    /* HERO SECTION (white box) */
+    .hero {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 6rem 1rem 3rem;
+    }
+
+    .hero-content {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color:  #6A5ACD;;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 2rem;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-buttons a {
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      margin: 0 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .hero-buttons .primary {
+      background: #6A5ACD;;
+      color: white;
+    }
+
+    .hero-buttons .secondary {
+      background: white;
+      border: 2px solid  #6A5ACD;;
+      color: #009688;
+    }
+
+    .hero-buttons a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* FEATURES */
+    .features {
+      text-align: center;
+      padding: 4rem 1rem;
+      background: #f8fafa;
+    }
+
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .features-grid a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .features-grid div {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      width: 260px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .features-grid div:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+
+    .features-grid img {
+      height: 80px;
+      margin-bottom: 1rem;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      text-align: center;
+      padding: 4rem 1rem;
+      background: #f3fefc;
+    }
+
+    .testimonials h2 {
+      color: #00796b;
+      margin-bottom: 2rem;
+    }
+
+    .testimonial-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .testimonial-cards div {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      max-width: 300px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+      font-style: italic;
+    }
+
+    .testimonial-cards span {
+      display: block;
+      margin-top: 1rem;
+      color: #444;
+      font-weight: 500;
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background: #e0f7fa;
+      padding: 4rem 1rem;
+      text-align: center;
+    }
+
+    .newsletter input {
+      padding: 0.8rem 1rem;
+      width: 250px;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      margin-right: 1rem;
+    }
+
+    .newsletter button {
+      padding: 0.8rem 1.5rem;
+      background: #00796b;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    .newsletter button:hover {
+      background: #004d40;
+    }
+  </style>
+</head>
+
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Your Safe Space</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Resources</a></li>
+    <li><a href="tools.html">Tools</a></li>
+    <li><a href="talk.html">Talk</a></li>
+    <li><a href="#">About</a></li>
+    <li id="loginNav"><a href="login.html">Login</a></li>
+    <li id="signupNav"><a href="signup.html">Sign Up</a></li>
+    <li id="logoutNav" style="display:none;"><button id="logoutBtn" style="background:#6A5ACD;color:#fff;border:none;padding:0.5rem 1.2rem;border-radius:8px;font-weight:600;cursor:pointer;">Logout</button></li>
+  </ul>
+</nav>
+
+<!-- FLOWING ICON BACKGROUND -->
+<div class="flow-bg">
+  <div class="flow-row swing-row left-right">
+    <img src="https://img.icons8.com/emoji/96/brain-emoji.png" />
+    <img src="https://img.icons8.com/emoji/96/white-heart.png" />
+    <img src="https://img.icons8.com/emoji/96/sparkles.png" />
+    <img src="https://img.icons8.com/emoji/96/cloud.png" />
+  </div>
+  <div class="flow-row swing-row right-left">
+    <img src="https://img.icons8.com/emoji/96/cloud.png" />
+    <img src="https://img.icons8.com/emoji/96/lavender.png" />
+    <img src="https://img.icons8.com/emoji/96/brain-emoji.png" />
+    <img src="https://img.icons8.com/emoji/96/white-heart.png" />
+  </div>
+  <div class="flow-row swing-row left-right">
+    <img src="https://img.icons8.com/emoji/96/sparkles.png" />
+    <img src="https://img.icons8.com/emoji/96/cloud.png" />
+    <img src="https://img.icons8.com/emoji/96/lavender.png" />
+    <img src="https://img.icons8.com/emoji/96/white-heart.png" />
+  </div>
+  <div class="flow-row swing-row right-left">
+    <img src="https://img.icons8.com/emoji/96/lavender.png" />
+    <img src="https://img.icons8.com/emoji/96/brain-emoji.png" />
+    <img src="https://img.icons8.com/emoji/96/sparkles.png" />
+    <img src="https://img.icons8.com/emoji/96/cloud.png" />
+  </div>
+  <div class="flow-row swing-row left-right">
+    <img src="https://img.icons8.com/emoji/96/cloud.png" />
+    <img src="https://img.icons8.com/emoji/96/white-heart.png" />
+    <img src="https://img.icons8.com/emoji/96/brain-emoji.png" />
+    <img src="https://img.icons8.com/emoji/96/sparkles.png" />
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>It’s okay to not be okay.</h1>
+    <p>This is your space — to breathe, to reflect, and to feel understood.</p>
+    <div class="hero-buttons">
+      <a href="#" class="primary">Start Your Journey</a>
+      <a href="#" class="secondary">Explore Tools</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features">
+  <h2>Explore Your Tools</h2>
+  <div class="features-grid">
+    <a href="mood.html">
+      <div>
+        <img src="https://cdn-icons-png.flaticon.com/512/3771/3771526.png" />
+        <h3>Mood Tracker</h3>
+        <p>Track your emotions and understand your patterns.</p>
+      </div>
+    </a>
+    <a href="meditation.html">
+      <div>
+        <img src="https://cdn-icons-png.flaticon.com/512/3523/3523063.png" />
+        <h3>Guided Meditation</h3>
+        <p>Find calm with breathing and mindfulness sessions.</p>
+      </div>
+    </a>
+    <a href="journal.html">
+      <div>
+        <img src="https://cdn-icons-png.flaticon.com/512/4202/4202843.png" />
+        <h3>Write & Reflect</h3>
+        <p>Use your journal to explore your inner thoughts.</p>
+      </div>
+    </a>
+    <a href="affirmations.html">
+      <div>
+        <img src="https://cdn-icons-png.flaticon.com/512/10305/10305994.png" />
+        <h3>Affirmations</h3>
+        <p>Flip a card for a comforting or uplifting message.</p>
+      </div>
+    </a>
+
+    <!-- ChatBot  -->
+
+<a href="chatBot.html">
+  <div>
+    <img src="https://cdn-icons-png.flaticon.com/512/254/254025.png" />
+    <h3>Talk</h3>
+    <p>Speak your mind and connect through guided conversation tools.</p>
+  </div>
+</a>
+
+  </div>
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <h2>What People Are Saying</h2>
+  <div class="testimonial-cards">
+    <div>
+      <p>“This space helped me take a breath when I needed it most.”</p>
+      <span>— Riya, Student</span>
+    </div>
+    <div>
+      <p>“The mood tracker is so simple yet powerful. Love it!”</p>
+      <span>— Aarav, Working Professional</span>
+    </div>
+    <div>
+      <p>“I come back here every night before bed. It’s my safe space.”</p>
+      <span>— Neha, Artist</span>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Stay in the Loop</h2>
+  <p>Get affirmations, updates, and tools delivered to your inbox.</p>
+  <form>
+    <input type="email" placeholder="Enter your email" required />
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+</body>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+  import { firebaseConfig } from "./firebase-config.js";
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  // Show/hide nav items based on auth state
+  onAuthStateChanged(auth, (user) => {
+    document.getElementById('logoutNav').style.display = user ? 'inline-block' : 'none';
+    document.getElementById('loginNav').style.display = user ? 'none' : 'inline-block';
+    document.getElementById('signupNav').style.display = user ? 'none' : 'inline-block';
+  });
+  // Logout button
+  const logoutBtn = document.getElementById('logoutBtn');
+  if (logoutBtn) {
+    logoutBtn.onclick = function() {
+      signOut(auth).then(() => {
+        window.location.href = 'login.html';
+      });
+    };
+  }
+  // List of restricted feature links
+  const restrictedLinks = [
+    'a[href="mood.html"]',
+    'a[href="meditation.html"]',
+    'a[href="journal.html"]',
+    'a[href="affirmations.html"]',
+    'a[href="chatBot.html"]',
+    'a[href="talk.html"]'
+  ];
+  function addAuthProtection() {
+    restrictedLinks.forEach(selector => {
+      document.querySelectorAll(selector).forEach(link => {
+        link.addEventListener('click', function(e) {
+          if (!auth.currentUser) {
+            e.preventDefault();
+            window.location.href = 'login.html';
+          }
+        });
+      });
+    });
+  }
+  onAuthStateChanged(auth, () => addAuthProtection());
+</script>
+</html>
